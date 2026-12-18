@@ -48,6 +48,12 @@ class Tests(unittest.TestCase):
     def test_eof_ends_cleanly(self):
         self.assertEqual(soc.run(SC, io.StringIO(""), io.StringIO(), seed=1), (0, 0))
 
+    def test_deeply_nested_json_is_error_not_crash(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "deep.json"
+            p.write_text("[" * 100000 + "]" * 100000)
+            self.assertEqual(soc.main(["--senaryo", str(p)]), 2)
+
     def test_invalid_scenarios_rejected(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "x.json"

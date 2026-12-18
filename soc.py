@@ -88,7 +88,7 @@ def main(argv: list[str] | None = None) -> int:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     try:
         sc = load_scenarios(args.senaryo)
-    except (OSError, ValueError, json.JSONDecodeError) as exc:
+    except (OSError, ValueError, RecursionError, json.JSONDecodeError) as exc:
         print(f"Hata: senaryolar yüklenemedi ({exc.__class__.__name__}).", file=sys.stderr)
         return 2
     score, answered = run(sc, sys.stdin, sys.stdout, args.seed)
