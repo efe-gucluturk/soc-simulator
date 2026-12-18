@@ -15,7 +15,7 @@ python soc.py --senaryo benim.json     # kendi senaryoların
 ## Kendi senaryonu ekle
 
 `scenarios.json` içine şu alanlarla bir kayıt ekle: `id` (benzersiz), `baslik`, `alarm`, `ipucu`,
-`karar` (`ESCALATE` veya `FALSE_POSITIVE`), `aciklama`. Başlangıçta 10 senaryo vardır.
+`karar` (`ESCALATE` veya `FALSE_POSITIVE`), `aciklama`. Başlangıçta 24 senaryo vardır (12 yükselt, 12 yanlış alarm).
 Senaryolardaki IP/kullanıcı/alan adları uydurmadır.
 
 ## Not

@@ -1,52 +1,194 @@
 [
- {"id": 1, "baslik": "Çok sayıda başarısız SSH girişi, ardından başarılı giriş",
+ {
+  "id": 1,
+  "baslik": "Çok sayıda başarısız SSH girişi, ardından başarılı giriş",
   "alarm": "203.0.113.9 -> srv-web: 40 başarısız root girişi (2 dk), ardından 'Accepted password for root'.",
   "ipucu": "Başarısızlık serisinden hemen sonra başarılı giriş ne anlama gelir?",
   "karar": "ESCALATE",
-  "aciklama": "Kaba kuvvet sonrası başarılı giriş olası ele geçirmedir. L2/IR'a yükseltilir, hesap ve oturum izole edilir."},
- {"id": 2, "baslik": "Yönetici hesabı mesai dışı VPN girişi",
+  "aciklama": "Kaba kuvvet sonrası başarılı giriş olası ele geçirmedir. L2/IR'a yükseltilir, hesap ve oturum izole edilir."
+ },
+ {
+  "id": 2,
+  "baslik": "Yönetici hesabı mesai dışı VPN girişi",
   "alarm": "ayse.y (IT yöneticisi) 02:10'da VPN'e bağlandı. Cihaz: kayıtlı şirket laptopu, ülke: TR. Bilet: CHG-1042 'gece bakım penceresi'.",
   "ipucu": "Onaylı bir değişiklik bileti var mı?",
   "karar": "FALSE_POSITIVE",
-  "aciklama": "Bilet, kayıtlı cihaz ve beklenen ülke var. Planlı bakım; alarm kapatılır, notu bilete bağlanır."},
- {"id": 3, "baslik": "Ofis yazıcısından dış IP'ye giden trafik",
+  "aciklama": "Bilet, kayıtlı cihaz ve beklenen ülke var. Planlı bakım; alarm kapatılır, notu bilete bağlanır."
+ },
+ {
+  "id": 3,
+  "baslik": "Ofis yazıcısından dış IP'ye giden trafik",
   "alarm": "printer-3f (10.1.5.20) -> 185.0.2.77:4444, 3 saattir sürekli, 900 MB çıkış.",
   "ipucu": "Bir yazıcı normalde neden 4444 portuna veri gönderir?",
   "karar": "ESCALATE",
-  "aciklama": "Yazıcıdan alışılmadık porta büyük çıkış trafiği; olası ele geçirilmiş cihaz veya veri sızıntısı."},
- {"id": 4, "baslik": "Antivirüs: EICAR test dosyası tespit edildi",
+  "aciklama": "Yazıcıdan alışılmadık porta büyük çıkış trafiği; olası ele geçirilmiş cihaz veya veri sızıntısı."
+ },
+ {
+  "id": 4,
+  "baslik": "Antivirüs: EICAR test dosyası tespit edildi",
   "alarm": "lab-pc-07: 'EICAR-Test-File' karantinaya alındı. Kullanıcı: egitim.lab, Güvenlik Eğitimi VLAN'ı.",
   "ipucu": "EICAR'ın amacı nedir?",
   "karar": "FALSE_POSITIVE",
-  "aciklama": "EICAR zararsız bir antivirüs test dizisidir. Eğitim ortamında beklenen davranıştır."},
- {"id": 5, "baslik": "Muhasebe çalışanına gelen faturalı e-posta eki",
+  "aciklama": "EICAR zararsız bir antivirüs test dizisidir. Eğitim ortamında beklenen davranıştır."
+ },
+ {
+  "id": 5,
+  "baslik": "Muhasebe çalışanına gelen faturalı e-posta eki",
   "alarm": "Gönderen: fatura@t0ptan-gida.example (SPF fail). Ek: Fatura_2026.pdf.exe. 3 alıcı eki açtı (EDR: cmd.exe -> powershell.exe).",
   "ipucu": "Çift uzantı ve ek açıldıktan sonra süreç zinciri.",
   "karar": "ESCALATE",
-  "aciklama": "SPF fail + çift uzantılı çalıştırılabilir + zincirleme süreç = aktif enfeksiyon. Cihazlar izole edilir, IR başlatılır."},
- {"id": 6, "baslik": "Zafiyet tarayıcısından gelen port taraması alarmı",
+  "aciklama": "SPF fail + çift uzantılı çalıştırılabilir + zincirleme süreç = aktif enfeksiyon. Cihazlar izole edilir, IR başlatılır."
+ },
+ {
+  "id": 6,
+  "baslik": "Zafiyet tarayıcısından gelen port taraması alarmı",
   "alarm": "10.9.0.15 tüm /24'ü tarıyor. Kaynak: 'nessus-scanner' (CMDB'de kayıtlı), tarama takvimi: her Perşembe 01:00-04:00. Bugün: Perşembe 01:30.",
   "ipucu": "Kaynak tanınıyor mu, zaman beklenen mi?",
   "karar": "FALSE_POSITIVE",
-  "aciklama": "Kayıtlı tarayıcı, planlı pencerede. Alarm kuralına istisna önerilebilir."},
- {"id": 7, "baslik": "Bir kullanıcı iki ülkeden 10 dakika arayla giriş yaptı",
+  "aciklama": "Kayıtlı tarayıcı, planlı pencerede. Alarm kuralına istisna önerilebilir."
+ },
+ {
+  "id": 7,
+  "baslik": "Bir kullanıcı iki ülkeden 10 dakika arayla giriş yaptı",
   "alarm": "mehmet.k: 09:00 İstanbul (TR) uygulama girişi, 09:10 Lagos (NG) girişi. İkinci giriş yeni cihaz, MFA onayı yok (token yeniden kullanımı).",
   "ipucu": "İmkânsız seyahat + MFA atlanmış.",
   "karar": "ESCALATE",
-  "aciklama": "İmkânsız seyahat ve MFA'sız yeni cihaz: oturum çalınması (token hırsızlığı) olabilir. Oturumlar iptal edilir."},
- {"id": 8, "baslik": "Yedekleme sunucusu çok sayıda dosya okuyor",
+  "aciklama": "İmkânsız seyahat ve MFA'sız yeni cihaz: oturum çalınması (token hırsızlığı) olabilir. Oturumlar iptal edilir."
+ },
+ {
+  "id": 8,
+  "baslik": "Yedekleme sunucusu çok sayıda dosya okuyor",
   "alarm": "bkp-01 gece 23:00'te 2 TB dosya okudu. Servis hesabı: svc-backup. Zamanlanmış görev: 'Nightly full backup' (23:00).",
   "ipucu": "Davranış beklenen bir görevle eşleşiyor mu?",
   "karar": "FALSE_POSITIVE",
-  "aciklama": "Zamanlanmış tam yedekleme ve doğru servis hesabı. Normal davranış."},
- {"id": 9, "baslik": "Web sunucusuna şüpheli dosya yüklemesi",
+  "aciklama": "Zamanlanmış tam yedekleme ve doğru servis hesabı. Normal davranış."
+ },
+ {
+  "id": 9,
+  "baslik": "Web sunucusuna şüpheli dosya yüklemesi",
   "alarm": "POST /upload -> shell.php (200 OK). Ardından aynı IP'den GET /uploads/shell.php?cmd=whoami.",
   "ipucu": "Yüklenen dosya hemen komutla çağrıldı.",
   "karar": "ESCALATE",
-  "aciklama": "Web shell yüklemesi ve kullanımı. Sunucu izole edilir, IR ve web ekibi bilgilendirilir."},
- {"id": 10, "baslik": "Departman dizin servisinde tek hesap kilitlendi",
+  "aciklama": "Web shell yüklemesi ve kullanımı. Sunucu izole edilir, IR ve web ekibi bilgilendirilir."
+ },
+ {
+  "id": 10,
+  "baslik": "Departman dizin servisinde tek hesap kilitlendi",
   "alarm": "can.t hesabı 5 yanlış parola sonrası kilitlendi. Kaynak: kendi masaüstü, Pazartesi 08:45. Kullanıcı yardım masasını 08:50'de arayıp parolasını unuttuğunu söyledi.",
   "ipucu": "Tek hesap, kendi cihazı, kullanıcı doğruladı.",
   "karar": "FALSE_POSITIVE",
-  "aciklama": "Kullanıcı hatası. Yardım masası sürecinde parola sıfırlandı; ek eylem gerekmez."}
+  "aciklama": "Kullanıcı hatası. Yardım masası sürecinde parola sıfırlandı; ek eylem gerekmez."
+ },
+ {
+  "id": 11,
+  "baslik": "DNS'te çok uzun rastgele alt alanlar",
+  "alarm": "ws-114 (10.2.4.31) 5 dakikada 300 sorgu: 'a8f3k2...x9.update-cdn.example' TXT, çoğu NXDOMAIN.",
+  "ipucu": "Uzun, rastgele alt alanlar ve TXT sorgusu neye benzer?",
+  "karar": "ESCALATE",
+  "aciklama": "DNS tünelleme/C2 belirtisi. Cihaz izole edilir, alan adı engellenir, süreç incelenir."
+ },
+ {
+  "id": 12,
+  "baslik": "Yeni yönetici hesabı oluşturuldu",
+  "alarm": "DC01: 4720 'support$' hesabı oluşturuldu, ardından 4732 ile Domain Admins'e eklendi. Yapan: svc-print.",
+  "ipucu": "Bir yazıcı servis hesabı neden yönetici hesabı yaratır?",
+  "karar": "ESCALATE",
+  "aciklama": "Yetkisiz kalıcılık/yetki yükseltme. Hesaplar devre dışı bırakılır, svc-print kimlik bilgileri sıfırlanır, IR."
+ },
+ {
+  "id": 13,
+  "baslik": "İK uygulaması gece toplu rapor çekti",
+  "alarm": "hr-app, 03:00'te 12.000 kayıt okudu. Zamanlanmış görev 'Aylık bordro hazırlığı' ayın 1'inde 03:00. Bugün ayın 1'i.",
+  "ipucu": "Zamanlama ve görev eşleşiyor mu?",
+  "karar": "FALSE_POSITIVE",
+  "aciklama": "Planlı aylık görev ve doğru hesap. Normal davranış."
+ },
+ {
+  "id": 14,
+  "baslik": "Güvenlik günlüğü silindi",
+  "alarm": "SRV-DB02: Event 1102 'The audit log was cleared' 02:41. Yapan: administrator. Bakım bileti yok.",
+  "ipucu": "Günlük silmek neden saldırganın ilk işlerindendir?",
+  "karar": "ESCALATE",
+  "aciklama": "İz örtme belirtisi. Bilet olmadan günlük silinmesi şüphelidir; sunucu izole edilip IR başlatılır."
+ },
+ {
+  "id": 15,
+  "baslik": "Bilinmeyen cihaz DHCP aldı",
+  "alarm": "DHCP: 'raspberrypi' adlı cihaz misafir VLAN'ında 10.50.0.23 aldı. Misafir ağı, bu ağda güvenlik kamerası testi yapan tedarikçi var (bilet SEC-77).",
+  "ipucu": "Hangi ağ, ve beklenen bir faaliyet var mı?",
+  "karar": "FALSE_POSITIVE",
+  "aciklama": "Misafir VLAN'ı, biletli tedarikçi testi. Kayıt kapatılır, bilet notlanır."
+ },
+ {
+  "id": 16,
+  "baslik": "E-postada şifre sıfırlama bağlantısı, kullanıcı tıkladı",
+  "alarm": "Kullanıcı bir 'hesabınız kilitlendi' e-postasındaki linke tıkladı (login-m1crosoft.example), ardından parola girdi; 5 dk sonra yeni ülkeden giriş.",
+  "ipucu": "Link sonrası hemen yeni konumdan giriş.",
+  "karar": "ESCALATE",
+  "aciklama": "Kimlik avı ile kimlik bilgisi ele geçirilmesi. Parola sıfırlanır, oturumlar iptal edilir, benzer e-postalar aranır."
+ },
+ {
+  "id": 17,
+  "baslik": "Antivirüs: PUA tespiti",
+  "alarm": "dev-pc-12: 'PUA:Win32/Keygen' tespit, karantinaya alındı. Kullanıcı: geliştirici, yazılım lisansı 'denemek' için indirmiş.",
+  "ipucu": "Karantinaya alındı; başka belirti var mı?",
+  "karar": "FALSE_POSITIVE",
+  "aciklama": "Tek, karantinadaki istenmeyen yazılım; başka belirti yok. Kullanıcı bilgilendirilir, düşük öncelikli kapatılır (tarama ile doğrula)."
+ },
+ {
+  "id": 18,
+  "baslik": "Port taraması iç ağdan",
+  "alarm": "10.1.8.77 iç ağdaki 200 adrese 22/445/3389 portlarını taradı. Cihaz: kullanıcı laptopu, yöneticisi 'ağ envanteri' için istemedi.",
+  "ipucu": "Kayıtsız cihaz tarama yapıyor.",
+  "karar": "ESCALATE",
+  "aciklama": "Yetkisiz keşif (lateral movement hazırlığı olabilir). Cihaz izole edilir, kullanıcı ve süreç incelenir."
+ },
+ {
+  "id": 19,
+  "baslik": "Sertifika süresi doldu uyarısı",
+  "alarm": "intranet.sirket.example sertifikası 3 gün içinde bitiyor. İzleme: 'cert-expiry-warning'.",
+  "ipucu": "Güvenlik olayı mı, operasyonel uyarı mı?",
+  "karar": "FALSE_POSITIVE",
+  "aciklama": "Saldırı değil, operasyonel uyarı. Altyapı ekibine bilet açılır."
+ },
+ {
+  "id": 20,
+  "baslik": "RDP internetten açık",
+  "alarm": "Güvenlik duvarı: 203.0.113.60 -> srv-ts01:3389, 400 deneme/saat; sunucu RDP'si internete açık.",
+  "ipucu": "İnternete açık RDP + yoğun deneme.",
+  "karar": "ESCALATE",
+  "aciklama": "Kaba kuvvet riski yüksek. Erişim kısıtlanır (VPN/IP kısıtı), loglarda başarılı giriş aranır, yükseltilir."
+ },
+ {
+  "id": 21,
+  "baslik": "Çalışan USB bellek taktı",
+  "alarm": "Kullanıcı USB depolama taktı; DLP: 3 MB'lık sunum dosyası kopyalandı. Dosya herkese açık bir pazarlama sunumu.",
+  "ipucu": "Ne kopyalandı ve ne kadar hassas?",
+  "karar": "FALSE_POSITIVE",
+  "aciklama": "Hassas olmayan, herkese açık içerik. Politikaya göre bilgilendirme notu yeterli."
+ },
+ {
+  "id": 22,
+  "baslik": "Yönetici hesabıyla alışılmadık PowerShell",
+  "alarm": "admin.k hesabıyla workstation-9'da 'powershell -w hidden -enc ...' çalıştı; ana süreç winword.exe.",
+  "ipucu": "Word'den çıkan gizli PowerShell.",
+  "karar": "ESCALATE",
+  "aciklama": "Makro/belge kaynaklı kod yürütme zinciri. Cihaz izole edilir, belge ve komut çözülür, IR."
+ },
+ {
+  "id": 23,
+  "baslik": "Planlı penetrasyon testi trafiği",
+  "alarm": "198.51.100.200'den web sunucusuna SQLi/XSS imzaları. Kaynak IP, 'Q4 pentest' kapsam belgesinde, test penceresi bugün 09-17.",
+  "ipucu": "Kaynak IP ve pencere kapsam belgesiyle uyuşuyor mu?",
+  "karar": "FALSE_POSITIVE",
+  "aciklama": "Onaylı pentest. İzleme ekibine bilgi notu düşülür, alarm kapatılır."
+ },
+ {
+  "id": 24,
+  "baslik": "Hesap hemen sonra birçok sunucuya girdi",
+  "alarm": "svc-backup hesabı 2 dakikada 25 farklı sunucuya ağ girişi yaptı (tip 3), normalde yalnızca bkp-01'e giriyor.",
+  "ipucu": "Servis hesabının olağan davranışı nedir?",
+  "karar": "ESCALATE",
+  "aciklama": "Servis hesabı kötüye kullanılıyor olabilir (yanal hareket). Hesap devre dışı bırakılır, kaynak cihaz incelenir."
+ }
 ]

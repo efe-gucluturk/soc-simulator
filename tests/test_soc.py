@@ -13,7 +13,7 @@ SC = soc.load_scenarios(Path(__file__).resolve().parent.parent / "scenarios.json
 
 class Tests(unittest.TestCase):
     def test_bundled_scenarios_valid_and_balanced(self):
-        self.assertGreaterEqual(len(SC), 10)
+        self.assertGreaterEqual(len(SC), 24)
         kinds = {s["karar"] for s in SC}
         self.assertEqual(kinds, {"ESCALATE", "FALSE_POSITIVE"})
 
